@@ -1,0 +1,13 @@
+﻿=== TRUOC (branch master - truoc khi ap diff) ===
+[Case 1] GET /api/bookings?owner=An -> 200 [{"id":5,"title":"Sang","startTime":"09:00"},{"id":4,"title":"Chieu","startTime":"14:00"}]
+[Case 2] Stored row -> {"owner":"  Binh  ","title":"  Hop nhom  "} | GET ?owner=Binh count -> 0
+[Case 3] POST /api/bookings/7/cancel -> 200 {"ok":true,"id":7,"status":"cancelled","cancelledIds":[7]}
+[Case 4a] 2nd PATCH /api/bookings/8/cancel -> 200 {"ok":true,"id":8,"status":"cancelled","cancelledIds":[]}
+[Case 4b] PATCH /api/bookings/9/cancel {scope:following} -> 200 {"ok":true,"id":9,"status":"cancelled","cancelledIds":[10,11]}
+
+=== SAU (branch refactor-diff-review - da ap docs/refactor.diff) ===
+[Case 1] GET /api/bookings?owner=An -> 200 [{"id":4,"title":"Chieu","startTime":"14:00"},{"id":5,"title":"Sang","startTime":"09:00"}]
+[Case 2] Stored row -> {"owner":"Binh","title":"Hop nhom"} | GET ?owner=Binh count -> 1
+[Case 3] POST /api/bookings/7/cancel -> 404 {"error":"Không tìm thấy"}
+[Case 4a] 2nd PATCH /api/bookings/8/cancel -> 409 {"error":"Lịch này đã được hủy"}
+[Case 4b] PATCH /api/bookings/9/cancel {scope:following} -> 409 {"error":"Lịch này đã được hủy"}
